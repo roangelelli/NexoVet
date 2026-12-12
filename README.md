@@ -17,7 +17,7 @@ API: el **personal de la veterinaria** (gestión interna) y el **cliente**
 | **Aplicación en línea (frontend)** | https://nexo-vet.vercel.app |
 | **API en línea (backend)** | https://nexovet-api.onrender.com — estado en [`/api/health`](https://nexovet-api.onrender.com/api/health) |
 | **Informe final (PDF)** | [`docs/Informe_Final_NexoVet.pdf`](docs/Informe_Final_NexoVet.pdf) |
-| **Video explicativo** | [pendiente] |
+| **Video explicativo** | https://www.youtube.com/watch?v=juMw8oOdGqo |
 | **Repositorio** | https://github.com/roangelelli/NexoVet |
 
 > La API y la base de datos están en planes gratuitos: si estuvieron un rato sin
@@ -253,7 +253,7 @@ Además, cada parte del código tiene su propio README: [backend](backend/README
 | `CORS_ORIGIN` | Origen permitido del frontend, **sin barra final** (en local, `http://localhost:5173`). |
 | `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | Firma de la subida de imágenes. |
 
-**Cuentas de prueba:** los usuarios de ejemplo (uno por rol) que crea `seed.sql` están descriptos en [`database/README.md`](database/README.md).
+**Cuentas de prueba:** `seed.sql` crea una cuenta por rol (`recepcion@nexovet.test`, `veterinario@nexovet.test` y `cliente@nexovet.test`). Las contraseñas no se publican en el repositorio: se entregan por separado a quienes evalúen el trabajo.
 
 ---
 
@@ -267,3 +267,19 @@ npm test
 ```
 
 Cubren autenticación y autorización por rol, ownership de recursos, el ciclo de vida de los turnos, la disponibilidad y la prevención de doble reserva, las validaciones, el estado de las vacunas y el límite de intentos de login. El resultado de la última ejecución está en [`docs/evidencia/resultado-tests.txt`](docs/evidencia/resultado-tests.txt) y se analiza en el capítulo 6 del informe.
+
+---
+
+## Limitaciones y dependencias externas
+
+**Limitaciones conocidas**
+- No incluye correos, recordatorios ni notificaciones automáticas, pagos en línea, reprogramación automática de turnos ni instalación como aplicación (PWA).
+- La agenda es general: un turno no reserva un veterinario en particular, sino que lo atiende cualquiera de los veterinarios disponibles en la clínica.
+- Las cuentas del personal (Recepción y Veterinario) se cargan manualmente; los clientes se registran solos.
+- El token de sesión (JWT) se guarda en el navegador (`localStorage`), decisión aceptada para esta versión.
+- Las pruebas automáticas cubren el backend (con modelos en memoria); el frontend se validó manualmente.
+- Los servicios están en planes gratuitos: tras un período sin uso el primer pedido puede tardar hasta un minuto.
+
+**Dependencias externas:** Vercel (frontend), Render (API), Aiven (base de datos MySQL) y Cloudinary (imágenes). Si alguno no está disponible, el sistema no funciona completo; por ejemplo, sin Cloudinary no se pueden adjuntar imágenes.
+
+**Funcionalidades simuladas:** no hay. Todo lo descripto como implementado funciona contra la base de datos real.

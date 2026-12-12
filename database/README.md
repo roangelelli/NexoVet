@@ -5,7 +5,7 @@ Scripts SQL de NexoVet (MySQL 8).
 | Archivo | Qué hace |
 |---|---|
 | `schema.sql` | Crea las 12 tablas (borra y recrea si ya existen). |
-| `seed.sql` | Catálogos (especies, razas, tipos de vacuna), configuración, horario de ejemplo y 3 usuarios de prueba (contraseña `NexoVet2026`). |
+| `seed.sql` | Catálogos (especies, razas, tipos de vacuna), configuración, horario de ejemplo y 3 usuarios de prueba, uno por rol (la contraseña no se publica en el repositorio; se entrega por separado). |
 
 ## Cómo ejecutarlos contra Aiven
 
